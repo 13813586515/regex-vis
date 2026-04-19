@@ -272,7 +272,7 @@ function LibraryPanel({ onLoadRegex }: Props) {
 
       {!searchQuery && (
         <Tabs value={activeCategory} onValueChange={setActiveCategory}>
-          <ScrollArea className="h-32">
+          <ScrollArea className="max-h-32">
             {renderCategoryList()}
           </ScrollArea>
         </Tabs>
@@ -286,8 +286,8 @@ function LibraryPanel({ onLoadRegex }: Props) {
           </span>
         </div>
         
-        <ScrollArea className="h-80 border rounded-md">
-          <div className="p-2 space-y-2">
+        <div className="border rounded-md overflow-hidden">
+          <div className="p-2 space-y-2 max-h-80 overflow-y-auto">
             {filteredItems.length > 0 ? (
               filteredItems.map(item => renderRegexItem(item))
             ) : (
@@ -298,7 +298,7 @@ function LibraryPanel({ onLoadRegex }: Props) {
               </div>
             )}
           </div>
-        </ScrollArea>
+        </div>
       </div>
 
       <div className="pt-2 border-t">

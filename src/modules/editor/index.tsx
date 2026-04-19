@@ -97,11 +97,11 @@ function Editor({ defaultTab, collapsed, onLoadRegex }: Props) {
       onValueChange={(value: string) => setTabValue(value as Tab)}
       className={clsx('flex flex-col h-[calc(100vh-64px)] py-4 border-l transition-width', collapsed ? 'w-[0px]' : 'w-[305px]')}
     >
-      <TooltipProvider delayDuration={500}>
-        <Tooltip>
-          <ScrollArea className="w-full">
-            <TabsList className="flex flex-wrap justify-start mx-4 mb-6 gap-1 min-w-max">
-              <TabsTrigger value="legend" className="text-xs px-2 py-1">{t('Legends')}</TabsTrigger>
+      <ScrollArea className="w-full">
+        <TabsList className="flex flex-wrap justify-start mx-4 mb-6 gap-1 min-w-max">
+          <TabsTrigger value="legend" className="text-xs px-2 py-1">{t('Legends')}</TabsTrigger>
+          <TooltipProvider delayDuration={500}>
+            <Tooltip>
               <TabsTrigger
                 value="edit"
                 disabled={editDisabled}
@@ -118,46 +118,46 @@ function Editor({ defaultTab, collapsed, onLoadRegex }: Props) {
                     )
                   : t('Edit')}
               </TabsTrigger>
-              <TabsTrigger value="test" className="text-xs px-2 py-1">{t('Test')}</TabsTrigger>
-              <TabsTrigger value="executor" className="text-xs px-2 py-1">{t('Step Executor')}</TabsTrigger>
-              <TabsTrigger value="performance" className="text-xs px-2 py-1">{t('Performance')}</TabsTrigger>
-              <TabsTrigger value="library" className="text-xs px-2 py-1">{t('Library')}</TabsTrigger>
-            </TabsList>
-          </ScrollArea>
-          <ScrollArea className="flex-1">
-            <div className="w-[305px] p-4 pt-0">
-              <TabsContent value="legend">
-                <LegendTab />
-              </TabsContent>
-              <TabsContent value="edit">
-                <EditTab />
-              </TabsContent>
-              <TabsContent value="test">
-                <TestTab />
-              </TabsContent>
-              <TabsContent value="executor">
-                <ExecutorPanel
-                  ast={ast}
-                  onNodeHighlight={handleNodeHighlight}
-                  onStringPosition={handleStringPosition}
-                />
-              </TabsContent>
-              <TabsContent value="performance">
-                <PerformancePanel
-                  ast={ast}
-                  onNodeHighlight={handleNodeHighlight}
-                />
-              </TabsContent>
-              <TabsContent value="library">
-                <LibraryPanel onLoadRegex={onLoadRegex} />
-              </TabsContent>
-            </div>
-          </ScrollArea>
-          <TooltipContent>
-            <p>{t('You have to select nodes first')}</p>
-          </TooltipContent>
-        </Tooltip>
-      </TooltipProvider>
+              <TooltipContent>
+                <p>{t('You have to select nodes first')}</p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+          <TabsTrigger value="test" className="text-xs px-2 py-1">{t('Test')}</TabsTrigger>
+          <TabsTrigger value="executor" className="text-xs px-2 py-1">{t('Step Executor')}</TabsTrigger>
+          <TabsTrigger value="performance" className="text-xs px-2 py-1">{t('Performance')}</TabsTrigger>
+          <TabsTrigger value="library" className="text-xs px-2 py-1">{t('Library')}</TabsTrigger>
+        </TabsList>
+      </ScrollArea>
+      <ScrollArea className="flex-1">
+        <div className="w-[305px] p-4 pt-0">
+          <TabsContent value="legend">
+            <LegendTab />
+          </TabsContent>
+          <TabsContent value="edit">
+            <EditTab />
+          </TabsContent>
+          <TabsContent value="test">
+            <TestTab />
+          </TabsContent>
+          <TabsContent value="executor">
+            <ExecutorPanel
+              ast={ast}
+              onNodeHighlight={handleNodeHighlight}
+              onStringPosition={handleStringPosition}
+            />
+          </TabsContent>
+          <TabsContent value="performance">
+            <PerformancePanel
+              ast={ast}
+              onNodeHighlight={handleNodeHighlight}
+            />
+          </TabsContent>
+          <TabsContent value="library">
+            <LibraryPanel onLoadRegex={onLoadRegex} />
+          </TabsContent>
+        </div>
+      </ScrollArea>
     </Tabs>
   )
 }
